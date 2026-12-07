@@ -1,5 +1,46 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const STORAGE_KEY = "streethype-cart";
     const UMBRAL_ENVIO_GRATIS = 399;
+
+    const obtenerSubtotalCarrito = () => {
+        try {
+            const carrito = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            if (!Array.isArray(carrito)) return 0;
+            return carrito.reduce(
+                (total, item) => total + (Number(item.price) || 0) * (Number(item.quantity) || 0),
+                0
+            );
+        } catch {
+            return 0;
+        }
+    };
+
+    const actualizarBarraEnvio = (precioProductoActual = 0) => {
+        const shippingAmount = document.getElementById("bs-shipping-amount");
+        const shippingBar = document.getElementById("bs-shipping-bar");
+        const shippingNote = document.getElementById("bs-shipping-note");
+        if (!shippingAmount || !shippingBar || !shippingNote) return;
+
+        const subtotalCarrito = obtenerSubtotalCarrito();
+        const usandoCarrito = subtotalCarrito > 0;
+        const montoEvaluado = usandoCarrito ? subtotalCarrito : (Number(precioProductoActual) || 0);
+        const progresoEnvio = Math.min(100, Math.round((montoEvaluado / UMBRAL_ENVIO_GRATIS) * 100));
+        const faltanteEnvio = Math.max(0, UMBRAL_ENVIO_GRATIS - montoEvaluado);
+
+        shippingAmount.textContent = `S/ ${montoEvaluado.toFixed(2)} / S/ ${UMBRAL_ENVIO_GRATIS.toFixed(2)}`;
+        shippingBar.style.width = `${progresoEnvio}%`;
+        shippingBar.parentElement?.setAttribute("aria-valuenow", String(progresoEnvio));
+
+        if (faltanteEnvio === 0) {
+            shippingNote.textContent = usandoCarrito
+                ? "¡Envío gratis activado! Tu carro ya supera los S/ 399.00."
+                : "¡Este producto ya califica para envío express gratis a todo el Perú!";
+        } else {
+            shippingNote.textContent = usandoCarrito
+                ? `Llevas S/ ${subtotalCarrito.toFixed(2)} en tu carro. Te faltan S/ ${faltanteEnvio.toFixed(2)} para el envío gratis.`
+                : `Agrega S/ ${faltanteEnvio.toFixed(2)} más en tu carro para activar el envío gratis.`;
+        }
+    };
 
     const escapeHTML = (valor) =>
         String(valor ?? "").replace(/[&<>"']/g, (char) => ({
@@ -224,25 +265,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     : (precioAnterior > precioActual ? "Precio Sale" : "Stock disponible");
             }
 
-            // ZONA BOOTSTRAP: Barra de progreso hacia envío gratis (S/ 399)
-            const shippingAmount = document.getElementById("bs-shipping-amount");
-            const shippingBar = document.getElementById("bs-shipping-bar");
-            const shippingNote = document.getElementById("bs-shipping-note");
-            const progresoEnvio = Math.min(100, Math.round((precioActual / UMBRAL_ENVIO_GRATIS) * 100));
-            const faltanteEnvio = Math.max(0, UMBRAL_ENVIO_GRATIS - precioActual);
-
-            if (shippingAmount) {
-                shippingAmount.textContent = `S/ ${precioActual.toFixed(2)} / S/ ${UMBRAL_ENVIO_GRATIS.toFixed(2)}`;
-            }
-            if (shippingBar) {
-                shippingBar.style.width = `${progresoEnvio}%`;
-                shippingBar.parentElement?.setAttribute("aria-valuenow", String(progresoEnvio));
-            }
-            if (shippingNote) {
-                shippingNote.textContent = faltanteEnvio === 0
-                    ? "¡Este producto ya califica para envío express gratis a todo el Perú!"
-                    : `Agrega S/ ${faltanteEnvio.toFixed(2)} más en tu carro para activar el envío gratis.`;
-            }
+            // ZONA BOOTSTRAP: Barra de progreso hacia envío gratis conectada al carrito real (S/ 399)
+            actualizarBarraEnvio(precioActual);
 
             // ZONA BOOTSTRAP 2: Especificaciones dinámicas en grilla responsive
             const specsGrid = document.getElementById("bs-specs-grid");
@@ -275,6 +299,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Inicializar componentes de Bootstrap 5 y Materialize luego de actualizar atributos/caption
     inicializarFrameworks();
+
+    // Actualizar la barra de envío gratis en tiempo real cuando compra.js modifica el carrito
+    document.addEventListener("streethype:cart-updated", () => {
+        actualizarBarraEnvio(productoDetalle?.price || 0);
+    });
+    window.addEventListener("storage", (e) => {
+        if (e.key === STORAGE_KEY) {
+            actualizarBarraEnvio(productoDetalle?.price || 0);
+        }
+    });
 
     // Helper para abrir una pestaña de Bootstrap y desplazarse a la ficha técnica
     const irAPestanaFicha = (tabButtonId) => {
