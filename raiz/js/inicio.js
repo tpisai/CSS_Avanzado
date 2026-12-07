@@ -59,7 +59,7 @@
         }
     }
 
-    function showMessage(message) {
+    function showMessage(message, duration = 2200) {
         const cartMessage = document.querySelector("#cart-message");
         if (!cartMessage) return;
 
@@ -70,7 +70,7 @@
 
         showMessage.timeout = setTimeout(() => {
             cartMessage.classList.remove("is-visible");
-        }, 2200);
+        }, duration);
     }
 
     function getProductImage(image) {
@@ -235,7 +235,7 @@
                           <a class="add-button" 
                           href="paginas/producto.html?id=${encodeURIComponent(product.id)}"
                           aria-label="Ver ${escapeHTML(product.name)}">
-                            +
+                            <span class="material-symbols-outlined" aria-hidden="true">add</span>
                           </a>
                         </div>
                     </div>
@@ -255,6 +255,7 @@
     // NEWSLETTER
     const newsletterForm = document.querySelector("#newsletter-form");
     const formMessage = document.querySelector("#form-message");
+    const emailField = document.querySelector("#newsletter-form .newsletter-field");
 
     if (newsletterForm && formMessage) {
         newsletterForm.addEventListener("submit", (event) => {
@@ -262,9 +263,15 @@
 
             if (!newsletterForm.reportValidity()) return;
 
-            formMessage.textContent =
+            const message =
                 "¡Listo! Te avisaremos cuando llegue el próximo drop.";
 
+            formMessage.textContent = message;
+            showMessage(message, 3200);
+
+            if (emailField) {
+                emailField.value = "";
+            }
             newsletterForm.reset();
         });
     }

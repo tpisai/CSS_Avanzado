@@ -419,35 +419,16 @@
 .newsletter-form {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.6rem;
-}
-.newsletter-form input {
-  flex: 1 1 14rem;
-  min-width: 0;
-  min-height: 2.75rem;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid #555;
-  border-radius: 0;
-  color: #ffffff;
-  background: #202020;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.newsletter-form input::placeholder {
-  color: #aaa;
-}
-.newsletter-form input:focus {
-  box-shadow: 0 0 0 3px rgba(215, 255, 0, 0.45);
-}
-.newsletter-form .button {
-  flex: 0 0 auto;
-  border-color: #d7ff00;
-  color: #111111;
-  background: #d7ff00;
-}
-.newsletter-form .button:hover {
-  border-color: #333;
-  color: #ffffff;
-  background: #333;
+  /* Tokens MD3 en el contexto oscuro del newsletter */
+  --md-sys-color-primary: #d7ff00;
+  --md-sys-color-on-primary: #111111;
+  --md-sys-color-surface: transparent;
+  --md-sys-color-on-surface: #ffffff;
+  --md-sys-color-on-surface-variant: #bdbdbd;
+  --md-sys-color-outline: #555555;
+  --md-sys-color-error: #ff8a80;
 }
 .form-message {
   grid-column: 1 / -1;
@@ -624,4 +605,54 @@
 /* IMAGEN PRINCIPAL */
 .hero .hero-media img {
   animation: heroImagenEntrada 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+/* ========================================
+   INTEGRACIÓN MATERIAL DESIGN 3 — INICIO
+   Tokens MD3 + componentes Material Web
+   ======================================== */
+/* Tokens de sistema: Material Design 3 gobierna la paleta de la página */
+:root {
+  --md-sys-color-primary: #111111;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d7ff00;
+  --md-sys-color-on-primary-container: #111111;
+  --md-sys-color-secondary: #2f2f2f;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #d7ff00;
+  --md-sys-color-on-secondary-container: #111111;
+  --md-sys-color-surface: #ffffff;
+  --md-sys-color-on-surface: #111111;
+  --md-sys-color-surface-container: #f2f2f0;
+  --md-sys-color-on-surface-variant: #686868;
+  --md-sys-color-outline: #d9d9d6;
+  --md-sys-color-outline-variant: #d9d9d6;
+  --md-sys-color-error: #b92f2c;
+  --md-ref-typeface-brand: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --md-ref-typeface-plain: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --md-sys-typescale-body-large: 400 1rem "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+/* Iconos: Material Symbols (MD3) */
+.material-symbols-outlined {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+/* Newsletter: outlined text field + filled button sobre fondo oscuro */
+.newsletter-field {
+  flex: 1 1 14rem;
+  min-width: 0;
+  --md-outlined-text-field-container-shape: 0px;
+}
+.newsletter-button {
+  flex: 0 0 auto;
+  --md-filled-button-container-shape: 0px;
+  --md-filled-button-container-color: #d7ff00;
+  --md-filled-button-label-text-color: #111111;
+  --md-filled-button-label-text-font: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+/* Iconos dentro de los controles existentes */
+.cart-button .material-symbols-outlined {
+  font-size: 1.5rem;
+}
+.add-button .material-symbols-outlined {
+  font-size: 1.35rem;
 }
