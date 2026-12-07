@@ -1,0 +1,161 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FrameworkLab: comparación de interfaces con Materialize.">
+  <title>FrameworkLab | Materialize | Semana 17</title>
+  <link rel="stylesheet" href="./vendor/materialize.min.css">
+</head>
+
+<body>
+  <a class="fl-saltar" href="#contenido">
+    Saltar al contenido
+  </a>
+
+  <header>
+    <nav class="fl-nav" aria-label="Navegación principal">
+      <div class="nav-wrapper container fl-barra">
+
+        <a class="fl-marca" href="#inicio">FrameworkLab</a>
+
+        <ul class="fl-menu-escritorio hide-on-med-and-down">
+          <li><a href="#catalogo">Talleres</a></li>
+          <li><a href="#comparacion">Comparación</a></li>
+        </ul>
+
+        <div class="fl-acciones-nav">
+          <button id="alternar-tema"
+            class="fl-boton-tema"
+            type="button"
+            aria-pressed="false">
+            Modo oscuro
+          </button>
+
+          <a href="#menu-movil"
+            data-target="menu-movil"
+            class="sidenav-trigger fl-abrir-menu"
+            aria-label="Abrir menú">☰</a>
+        </div>
+
+      </div>
+    </nav>
+
+    <ul id="menu-movil" class="sidenav" aria-label="Menú móvil">
+      <li><a class="sidenav-close" href="#catalogo">Talleres</a></li>
+      <li><a class="sidenav-close" href="#comparacion">Comparación</a></li>
+    </ul>
+  </header>
+
+  <main id="contenido" class="container">
+
+    <section id="inicio" class="fl-hero"
+      aria-labelledby="titulo-principal">
+
+      <p class="fl-etiqueta">CSS AVANZADO · SEMANA 17</p>
+
+      <h1 id="titulo-principal">Talleres con Materialize</h1>
+
+      <p>
+        Los mismos contenidos de FrameworkLab, ahora con
+        componentes, rejilla adaptable y personalización
+        de un framework CSS.
+      </p>
+    </section>
+
+    <section id="catalogo" aria-labelledby="titulo-catalogo">
+
+      <h2 id="titulo-catalogo">Catálogo de talleres</h2>
+
+      <div class="row g-3 fl-filtros">
+
+        <div class="col s12 m8">
+          <label for="buscar">
+            Buscar por nombre o descripción
+          </label>
+
+          <input id="buscar"
+            type="search"
+            autocomplete="off"
+            placeholder="Ej.: responsivo"
+            aria-controls="tarjetas">
+        </div>
+
+        <div class="col s12 m4">
+          <label for="nivel">Filtrar por nivel</label>
+
+          <select id="nivel"
+            class="browser-default"
+            aria-controls="tarjetas">
+
+            <option value="todos">Todos los niveles</option>
+            <option value="Inicial">Inicial</option>
+            <option value="Intermedio">Intermedio</option>
+
+          </select>
+        </div>
+
+      </div>
+
+      <p id="estado-resultados" role="status" aria-live="polite"></p>
+
+      <div id="tarjetas" class="row g-3"></div>
+
+      <p id="estado-inscripcion" role="status" aria-live="polite"></p>
+
+    </section>
+
+    <section id="comparacion"
+      class="fl-nota"
+      aria-labelledby="titulo-comparacion">
+
+      <h2 id="titulo-comparacion">
+        ¿Qué cambia con Materialize?
+      </h2>
+
+      <p>
+        La información se conserva. Cambian las clases de
+        rejilla, los componentes disponibles y la forma
+        de personalizar la interfaz.
+      </p>
+
+    </section>
+  </main>
+
+  <dialog id="dialogo-inscripcion"
+    class="fl-dialogo"
+    aria-labelledby="dialogo-titulo"
+    aria-describedby="dialogo-descripcion">
+
+    <form method="dialog">
+
+      <h2 id="dialogo-titulo">
+        Inscripción de demostración
+      </h2>
+
+      <p id="dialogo-descripcion"></p>
+
+      <div class="fl-dialogo-acciones">
+
+        <button class="btn-flat"
+          type="submit"
+          value="cancelar">
+          Cancelar
+        </button>
+
+        <button class="btn"
+          type="submit"
+          value="confirmar">
+          Confirmar
+        </button>
+
+      </div>
+    </form>
+  </dialog>
+
+  <script defer src="./vendor/materialize.min.js"></script>
+  <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>

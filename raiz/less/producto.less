@@ -792,3 +792,990 @@
 .product-info .size-selector .btn-talla.talla-activa {
   animation: microBounce 0.25s ease-in-out !important;
 }
+
+/* =========================================
+   BLINDAJE CONTRA ESTILOS GLOBALES
+   DE BOOTSTRAP 5 Y MATERIALIZE CSS
+   ========================================= */
+.site-header .container,
+main.container,
+.newsletter .container {
+  width: min(@ancho-contenedor, calc(100% - 2rem));
+  max-width: none;
+  padding-inline: 0;
+}
+
+.main-content {
+  padding-block: @espacio-xl @espacio-2xl;
+}
+
+.site-nav,
+.bs-breadcrumb-nav {
+  background: transparent !important;
+  box-shadow: none !important;
+  height: auto !important;
+  line-height: normal !important;
+  width: auto;
+  color: @color-principal !important;
+}
+
+.site-nav {
+  .site-nav__list li {
+    float: none !important;
+  }
+
+  a {
+    display: inline-block;
+    padding: 0;
+    font-size: 1rem;
+    color: @color-texto-secundario;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current="page"] {
+      color: @color-principal;
+      background: transparent;
+    }
+  }
+}
+
+.site-header .brand,
+.site-header .cart-button {
+  color: @color-texto;
+  text-decoration: none;
+}
+
+.site-header .menu-button:focus {
+  background: @color-blanco;
+}
+
+.product-info {
+  .product-title {
+    margin: 0 0 @espacio-md;
+  }
+
+  .size-selector .btn-talla:focus {
+    background: @color-blanco;
+    color: @color-principal;
+  }
+
+  .size-selector .btn-talla.talla-activa:focus {
+    background: @color-principal;
+    color: @color-blanco;
+  }
+
+  #producto-boton:focus {
+    background: @color-principal;
+    color: @color-blanco;
+  }
+}
+
+.catalog-section {
+  .catalog-title {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 900;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .catalog-filters .filter-btn {
+    &:focus {
+      background: transparent;
+      color: @color-principal;
+    }
+
+    &.active:focus {
+      background: @color-principal;
+      color: @color-blanco;
+    }
+  }
+
+  .product-card-title {
+    font-size: 1.1rem;
+    line-height: 1.3;
+  }
+
+  .product-card-footer .add-button {
+    width: 2.5rem;
+    height: 2.5rem !important;
+    min-width: 2.5rem;
+    border-width: 1px !important;
+
+    &:focus {
+      background: @color-principal;
+      color: @color-blanco;
+    }
+  }
+}
+
+.newsletter {
+  h2 {
+    line-height: 1.2;
+  }
+
+  .newsletter__form {
+    input[type="email"] {
+      box-sizing: border-box;
+      height: auto;
+      margin: 0;
+      padding: @espacio-md;
+      border: 1px solid @color-borde;
+      border-radius: @radio-borde;
+      background: @color-blanco;
+      color: @color-principal;
+      box-shadow: none;
+
+      &:focus {
+        border: 1px solid @color-principal !important;
+        box-shadow: none !important;
+      }
+    }
+
+    button:focus {
+      background: @color-principal;
+      color: @color-blanco;
+    }
+  }
+}
+
+/* Blindaje para modales compartidos con compra.js (#modal-garantia / #modal-confirmacion) */
+.modal-overlay {
+  .modal-content {
+    width: 100%;
+    padding: @espacio-xl;
+    border: 1px solid @color-principal;
+    border-radius: 0;
+    background: @color-blanco;
+    color: @color-principal;
+    box-shadow: 8px 8px 0 @color-acento;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: @espacio-sm;
+    margin-bottom: @espacio-lg;
+    padding: 0 35px @espacio-md 0;
+    border-bottom: 2px solid @color-principal;
+    border-radius: 0;
+
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+  }
+
+  .modal-close:focus {
+    background: @color-acento;
+    color: @color-principal;
+  }
+
+  .compra-tallas select {
+    display: block !important;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid @color-borde;
+    border-radius: 0;
+    background: @color-blanco;
+    color: @color-principal;
+  }
+
+  .warranty-option {
+    color: @color-principal;
+
+    input[type="radio"] {
+      position: static !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: @color-principal;
+      cursor: pointer;
+
+      + span {
+        padding-left: 0 !important;
+        height: auto !important;
+        line-height: 1.4 !important;
+        font-size: 0.95rem !important;
+        color: @color-principal !important;
+
+        &::before,
+        &::after {
+          display: none !important;
+          content: none !important;
+        }
+      }
+    }
+  }
+
+  .modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: @espacio-sm;
+    height: auto;
+    margin-top: @espacio-md;
+    padding: @espacio-lg 0 0;
+    border-top: 1px solid @color-borde;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .btn-outline:focus {
+    background: @color-blanco;
+    color: @color-principal;
+  }
+
+  .btn-solid:focus {
+    background: @color-principal;
+    color: @color-blanco;
+  }
+
+  .btn-text-link:focus {
+    background: transparent;
+    color: @color-principal;
+  }
+
+  .qty-selector button:focus {
+    background: @color-superficie;
+    color: @color-principal;
+  }
+}
+
+/* =========================================
+   ZONA BOOTSTRAP 1: BREADCRUMB + GUÍA TALLAS
+   ========================================= */
+.bs-zona-topbar {
+  margin-bottom: @espacio-xl;
+  padding-bottom: @espacio-md;
+  border-bottom: 1px solid @color-borde;
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: transparent;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    &::before {
+      display: none !important;
+      content: none !important;
+    }
+  }
+
+  .breadcrumb-item {
+    a {
+      color: @color-texto-secundario;
+      text-decoration: none;
+      transition: color @transicion-rapida;
+
+      &:hover {
+        color: @color-principal;
+        text-decoration: underline;
+      }
+    }
+
+    &.active {
+      color: @color-principal;
+      font-weight: 800;
+    }
+
+    + .breadcrumb-item::before {
+      color: @color-texto-secundario;
+    }
+  }
+}
+
+.bs-guide-trigger {
+  height: auto;
+  line-height: 1.2;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid @color-principal;
+  border-radius: 0;
+  background: @color-blanco;
+  color: @color-principal;
+  box-shadow: none;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color @transicion-rapida, color @transicion-rapida, border-color @transicion-rapida;
+
+  i.material-icons {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  &:hover {
+    background: @color-acento;
+    color: @color-principal;
+    border-color: @color-principal;
+    box-shadow: none;
+  }
+
+  &:focus {
+    background: @color-blanco;
+    color: @color-principal;
+    box-shadow: none;
+  }
+}
+
+/* =========================================
+   ZONA MATERIALIZE 1: GALERÍA + CHIPS + TOAST
+   ========================================= */
+/* Evita que transform: translateY(0) cree un stacking context que tape el zoom de Materialbox */
+.product-layout .product-gallery.mz-zona-galeria {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: @espacio-md;
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+.product-layout.mz-lightbox-open .product-gallery.mz-zona-galeria {
+  position: relative;
+  z-index: 10050;
+}
+
+.product-layout.mz-lightbox-open .mz-zoom-hint {
+  opacity: 0;
+}
+
+.product-gallery__frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: @espacio-lg;
+  border: 1px solid @color-borde;
+  background: @color-superficie;
+
+  .material-placeholder {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .product-image-main.materialboxed {
+    cursor: zoom-in;
+
+    &.active,
+    &.active:hover {
+      z-index: 1001 !important;
+      max-width: none !important;
+      max-height: none !important;
+      mix-blend-mode: normal !important;
+      transform: none !important;
+      border-radius: 0;
+      cursor: zoom-out;
+    }
+  }
+}
+
+/* Mantener la imagen ampliada (1001) y su texto (1002) siempre por encima del fondo oscuro (1000) */
+#materialbox-overlay {
+  z-index: 1000 !important;
+}
+
+.materialbox-caption {
+  z-index: 1002 !important;
+  color: @color-blanco;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mz-zoom-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: rgba(17, 17, 17, 0.85);
+  color: @color-blanco;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: opacity @transicion-rapida;
+
+  i.material-icons {
+    font-size: 0.95rem;
+    color: @color-acento;
+  }
+}
+
+.mz-product-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: @espacio-xs;
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: auto;
+    margin: 0;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid @color-borde;
+    border-radius: 0;
+    background: @color-blanco;
+    color: @color-principal;
+    font-size: 0.76rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color @transicion-rapida, color @transicion-rapida, border-color @transicion-rapida;
+
+    i.material-icons {
+      font-size: 0.95rem;
+      line-height: 1;
+      float: none;
+      margin: 0;
+    }
+  }
+
+  .mz-chip-interactive {
+    cursor: pointer;
+
+    &:hover {
+      border-color: @color-principal;
+      background: @color-principal;
+      color: @color-blanco;
+    }
+
+    &:focus {
+      background: @color-blanco;
+      color: @color-principal;
+    }
+  }
+
+  .mz-chip-tag--accent {
+    border-color: @color-principal;
+    background: @color-acento;
+    color: @color-principal;
+
+    &:hover {
+      background: @color-principal;
+      color: @color-acento;
+    }
+
+    &:focus {
+      background: @color-acento;
+      color: @color-principal;
+    }
+  }
+
+  .mz-chip-action {
+    border-color: @color-principal;
+    background: @color-principal;
+    color: @color-blanco;
+    cursor: pointer;
+    transition: background-color @transicion-rapida, color @transicion-rapida;
+
+    &:hover {
+      background: @color-acento;
+      color: @color-principal;
+    }
+
+    &:focus {
+      background: @color-principal;
+      color: @color-blanco;
+    }
+  }
+}
+
+/* Blindaje contra Bootstrap 5 (.toast:not(.show) { display: none }) para los toasts de Materialize */
+#toast-container {
+  z-index: 10080 !important;
+}
+
+#toast-container .toast,
+.toast.mz-toast-sh {
+  display: flex !important;
+  align-items: center;
+  width: auto !important;
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: 0.85rem 1.25rem;
+  border: 0;
+  border-left: 4px solid @color-acento;
+  border-radius: 0;
+  background-color: @color-principal !important;
+  color: @color-blanco !important;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  pointer-events: auto;
+}
+
+/* Enlace a guía de tallas y barra Bootstrap de envío gratis */
+.size-header {
+  margin-bottom: @espacio-xs;
+}
+
+.bs-size-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: @color-texto-secundario;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover {
+    color: @color-principal;
+  }
+
+  &:focus {
+    background: transparent;
+    color: @color-principal;
+  }
+}
+
+.bs-shipping-box {
+  margin-top: @espacio-md;
+  padding: @espacio-md;
+  border: 1px solid @color-borde;
+  background: @color-superficie;
+
+  .bs-shipping-box__label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: @color-principal;
+  }
+
+  .bs-shipping-box__amount {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: @color-principal;
+  }
+
+  .bs-shipping-box__note {
+    margin-top: @espacio-xs;
+    color: @color-texto-secundario;
+    font-size: 0.82rem;
+  }
+}
+
+/* Override de .progress para convivir con Materialize (Materialize pone display: block) */
+.progress.bs-progress {
+  display: flex !important;
+  height: 10px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid @color-principal;
+  border-radius: 0;
+  background-color: @color-blanco;
+}
+
+.progress-bar.bs-progress-fill {
+  display: block;
+  height: 100%;
+  background-color: @color-acento;
+  transition: width 0.45s ease;
+}
+
+/* =========================================
+   ZONA BOOTSTRAP 2: FICHA TÉCNICA CON TABS
+   ========================================= */
+.bs-zona-ficha {
+  margin-top: @espacio-2xl;
+  padding: @espacio-xl;
+  border: 1px solid @color-principal;
+  background: @color-blanco;
+
+  /* Evita que .row de Materialize rompa los márgenes o agregue ::after dentro del flex grid de Bootstrap */
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+    margin-left: calc(-0.5 * var(--bs-gutter-x, 1rem));
+    margin-right: calc(-0.5 * var(--bs-gutter-x, 1rem));
+
+    &::after {
+      display: none !important;
+      content: none !important;
+    }
+  }
+}
+
+.bs-ficha-header {
+  margin-bottom: @espacio-lg;
+  padding-bottom: @espacio-md;
+  border-bottom: 1px solid @color-borde;
+}
+
+.bs-kicker {
+  margin: 0 0 0.25rem;
+  color: @color-texto-secundario;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bs-ficha-title,
+.mz-cuidados-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  font-weight: 900;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: @color-principal;
+}
+
+/* Override de span.badge de Materialize dentro de zonas Bootstrap */
+.bs-zona-ficha span.badge {
+  float: none !important;
+  min-width: auto !important;
+  height: auto;
+  line-height: 1.2;
+  margin-left: 0;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bs-badge-cuotas {
+  background-color: @color-principal;
+  color: @color-acento !important;
+  cursor: help;
+}
+
+.bs-badge-dark {
+  border-radius: 0;
+  background-color: @color-principal;
+  color: @color-blanco !important;
+}
+
+.bs-badge-accent {
+  border-radius: 0;
+  background-color: @color-acento;
+  color: @color-principal !important;
+}
+
+.bs-nav-pills {
+  margin-bottom: @espacio-lg;
+
+  .nav-link {
+    padding: 0.6rem 1.15rem;
+    border: 1px solid @color-borde;
+    border-radius: 0;
+    background: @color-blanco;
+    color: @color-principal;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background-color @transicion-rapida, color @transicion-rapida, border-color @transicion-rapida;
+
+    &:hover {
+      border-color: @color-principal;
+      background: @color-superficie;
+    }
+
+    &:focus {
+      background: @color-blanco;
+      color: @color-principal;
+    }
+
+    &.active,
+    &.active:focus {
+      border-color: @color-principal;
+      background: @color-principal;
+      color: @color-acento;
+    }
+  }
+}
+
+.bs-spec-card {
+  height: 100%;
+  padding: @espacio-md;
+  border: 1px solid @color-borde;
+  background: @color-superficie;
+
+  .bs-spec-card__label {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: @color-texto-secundario;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .bs-spec-card__value {
+    margin: 0;
+    color: @color-principal;
+    font-size: 0.98rem;
+    font-weight: 800;
+  }
+}
+
+.bs-info-card {
+  padding: @espacio-lg;
+  border: 1px solid @color-borde;
+  background: @color-superficie;
+
+  .bs-info-card__title {
+    margin: 0 0 @espacio-xs;
+    font-size: 1.05rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: @color-principal;
+  }
+}
+
+.bs-info-muted {
+  color: @color-texto-secundario;
+  font-size: 0.88rem;
+}
+
+.bs-inline-link {
+  color: @color-principal;
+  font-weight: 800;
+  text-decoration: underline;
+
+  &:hover {
+    color: @color-texto-secundario;
+  }
+}
+
+.bs-rating-summary {
+  padding: @espacio-lg;
+  border: 1px solid @color-borde;
+  background: @color-superficie;
+  text-align: center;
+
+  .bs-rating-score {
+    font-size: 2.6rem;
+    font-weight: 900;
+    line-height: 1;
+    color: @color-principal;
+  }
+
+  .bs-rating-stars {
+    color: #d6a800;
+    font-size: 1.25rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+.bs-rating-bars {
+  display: flex;
+  flex-direction: column;
+  gap: @espacio-sm;
+}
+
+.bs-rating-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: @espacio-sm;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.bs-w-92 { width: 92%; }
+.bs-w-8 { width: 8%; }
+.bs-w-0 { width: 0%; }
+
+/* =========================================
+   ZONA MATERIALIZE 2: COLLAPSIBLE CUIDADOS
+   ========================================= */
+.mz-zona-cuidados {
+  margin-top: @espacio-2xl;
+}
+
+.mz-cuidados-header {
+  margin-bottom: @espacio-md;
+}
+
+.mz-collapsible {
+  margin: 0;
+  border: 1px solid @color-principal;
+  box-shadow: none;
+
+  .collapsible-header {
+    display: flex;
+    align-items: center;
+    gap: @espacio-sm;
+    padding: @espacio-md @espacio-lg;
+    border-bottom: 1px solid @color-borde;
+    background: @color-blanco;
+    color: @color-principal;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: background-color @transicion-rapida, color @transicion-rapida;
+
+    i.material-icons {
+      margin-right: 0;
+      width: auto;
+      font-size: 1.25rem;
+    }
+
+    .mz-chevron {
+      margin-left: auto;
+      transition: transform 0.25s ease;
+    }
+  }
+
+  li.active .collapsible-header {
+    background: @color-principal;
+    color: @color-blanco;
+
+    i.material-icons {
+      color: @color-acento;
+    }
+
+    .mz-chevron {
+      transform: rotate(180deg);
+    }
+  }
+
+  .collapsible-body {
+    padding: @espacio-lg;
+    border-bottom: 1px solid @color-borde;
+    background: @color-superficie;
+    color: @color-texto-secundario;
+    font-size: 0.95rem;
+    line-height: 1.65;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+/* =========================================
+   OFFCANVAS BOOTSTRAP: GUÍA DE TALLAS
+   ========================================= */
+.bs-offcanvas-tallas {
+  border-left: 3px solid @color-acento;
+  background: @color-principal;
+  color: @color-blanco;
+
+  .offcanvas-header {
+    border-bottom: 1px solid #2b2b2b;
+
+    .offcanvas-title {
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .btn-close:focus {
+      background-color: transparent;
+      box-shadow: none;
+    }
+  }
+
+  .bs-offcanvas-intro {
+    margin-bottom: @espacio-lg;
+    color: #c8c8c8;
+    font-size: 0.9rem;
+  }
+
+  .bs-offcanvas-subtitle {
+    margin: 0 0 @espacio-sm;
+    color: @color-acento;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .bs-size-table {
+    font-size: 0.85rem;
+
+    th,
+    td {
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid #2b2b2b;
+      color: #f2f2f0;
+    }
+
+    th {
+      color: #cfcfcf;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+  }
+
+  .bs-offcanvas-note {
+    padding: @espacio-md;
+    border-left: 3px solid @color-acento;
+    background: #1b1b1b;
+    font-size: 0.85rem;
+    color: #dddddd;
+
+    a {
+      color: @color-acento;
+      font-weight: 800;
+    }
+  }
+}
+
+@media (max-width: @tablet) {
+  .bs-zona-ficha {
+    padding: @espacio-lg;
+  }
+
+  .modal-overlay .modal-content {
+    padding: @espacio-lg;
+    box-shadow: 4px 4px 0 @color-acento;
+  }
+}
+
+@media (max-width: @mobile) {
+  .bs-zona-topbar {
+    margin-bottom: @espacio-lg;
+  }
+
+  .bs-guide-trigger {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bs-zona-ficha {
+    padding: @espacio-md;
+  }
+
+  .mz-collapsible .collapsible-header {
+    padding: @espacio-sm @espacio-md;
+    font-size: 0.82rem;
+  }
+}

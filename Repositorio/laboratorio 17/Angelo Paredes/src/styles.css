@@ -1,0 +1,266 @@
+
+:root {
+  color-scheme: light;
+  --fl-fondo: #f4f7fc;
+  --fl-superficie: #ffffff;
+  --fl-texto: #17283c;
+  --fl-secundario: #44566d;
+  --fl-borde: #c9d6e6;
+  --fl-marca: #153e72;
+  --fl-foco: #b84c00;
+  --md-sys-color-primary: #214d91;
+  --md-sys-color-on-primary: #ffffff;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --fl-fondo: #111b2b;
+  --fl-superficie: #1e2d42;
+  --fl-texto: #f3f7ff;
+  --fl-secundario: #d3e0f3;
+  --fl-borde: #6d829d;
+  --fl-marca: #233e63;
+  --fl-foco: #ffce73;
+  --md-sys-color-primary: #bed1ff;
+  --md-sys-color-on-primary: #132e55;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--fl-fondo);
+  color: var(--fl-texto);
+}
+
+p {
+  line-height: 1.65;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.fl-nav {
+  background: var(--fl-marca);
+}
+
+.fl-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.fl-marca {
+  font-size: 1.25rem;
+  font-weight: 750;
+  color: #fff;
+}
+
+.fl-menu-escritorio {
+  display: flex;
+  margin-left: auto;
+}
+
+.fl-acciones-nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.fl-boton-tema,
+.fl-abrir-menu {
+  color: #fff;
+  background: transparent;
+  border: 1px solid #d0dcf2;
+  border-radius: .6rem;
+  padding: .45rem .75rem;
+  font: inherit;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.fl-abrir-menu {
+  display: none;
+}
+
+.fl-saltar {
+  position: absolute;
+  top: -5rem;
+  left: 1rem;
+  z-index: 1000;
+}
+
+.fl-saltar:focus {
+  top: 1rem;
+  padding: .5rem;
+  background: #fff;
+  color: #122d50;
+}
+
+.fl-hero {
+  padding: 3rem 0 1.5rem;
+  max-width: 53rem;
+}
+
+.fl-etiqueta {
+  letter-spacing: .14em;
+  font-weight: 750;
+  color: var(--fl-secundario);
+}
+
+.fl-filtros {
+  align-items: end;
+}
+
+.fl-filtros label {
+  display: block;
+  color: var(--fl-texto);
+  font-size: 1rem;
+  margin-bottom: .35rem;
+}
+
+.fl-filtros select,
+.fl-filtros input[type='search'] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  color: var(--fl-texto);
+  background: var(--fl-superficie);
+  border: 1px solid var(--fl-borde);
+  border-radius: .55rem;
+  padding: .5rem .75rem;
+}
+
+.fl-tarjeta {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: var(--fl-texto);
+  background: var(--fl-superficie);
+  border: 1px solid var(--fl-borde);
+  border-radius: 1rem;
+}
+
+.fl-tarjeta .card-content {
+  flex: 1;
+}
+
+.fl-tarjeta .card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.fl-meta {
+  font-weight: 700;
+  color: var(--fl-secundario);
+}
+
+.fl-tarjeta .card-action {
+  border-top-color: var(--fl-borde);
+}
+
+.fl-tarjeta .btn {
+  min-height: 2.75rem;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-radius: .55rem;
+}
+
+.fl-nota {
+  border-left: .4rem solid var(--md-sys-color-primary);
+  background: var(--fl-superficie);
+  padding: 1rem 1.4rem;
+  margin: 2rem 0 4rem;
+}
+
+.fl-dialogo {
+  max-width: min(90vw, 32rem);
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--fl-superficie);
+  color: var(--fl-texto);
+}
+
+.fl-dialogo::backdrop {
+  background: rgb(0 0 0 / .62);
+}
+
+.fl-dialogo-acciones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+:where(a, button, input, select):focus-visible {
+  outline: 3px solid var(--fl-foco) !important;
+  outline-offset: 3px;
+}
+
+@media (max-width: 992px) {
+  .fl-abrir-menu {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .fl-marca {
+    font-size: 1rem;
+  }
+
+  .fl-boton-tema {
+    padding: .4rem;
+    font-size: .85rem;
+  }
+
+  .fl-hero {
+    padding-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fl-tarjeta,
+  .fl-dialogo {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Ajustes adicionales de accesibilidad del tema. */
+
+.fl-dialogo .btn {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.fl-dialogo .btn-flat {
+  color: var(--fl-texto);
+}
+
+.sidenav {
+  background: var(--fl-superficie);
+}
+
+.sidenav li > a {
+  color: var(--fl-texto);
+}
+
+@media (max-width: 992px) {
+  .fl-menu-escritorio {
+    display: none !important;
+  }
+}
