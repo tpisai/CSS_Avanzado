@@ -1,5 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
-  
+  // Inicialización segura de Materialize (Waves / Chips)
+  if (window.M && typeof window.M.AutoInit === 'function') {
+    window.M.AutoInit();
+  }
+
+  // Inicialización de Tooltips de Bootstrap 5
+  if (window.bootstrap && window.bootstrap.Tooltip) {
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+      new window.bootstrap.Tooltip(el);
+    });
+  }
+
   // ==========================================
   // 1. SISTEMA DE CARRITO Y REDIRECCIÓN
   // ==========================================
@@ -56,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 2. MODAL DE SELECCIÓN DE TALLA Y GARANTÍA + REDIRECCIÓN
   // ==========================================
-
+(function () {
   const reservaModal = document.getElementById('reserva-modal');
   const btnCerrarModal = document.getElementById('btn-cerrar-modal');
   const spanNombre = document.getElementById('modal-producto-nombre');
@@ -68,61 +79,103 @@ document.addEventListener('DOMContentLoaded', () => {
   let productoSeleccionado = '';
   let precioSeleccionado = 0;
 
+  // Limpia cualquier wrapper duplicado que Materialize cree en el select de talla
+  function limpiarSelectTalla() {
+    if (!selectTalla) return;
+    const wrapper = selectTalla.closest('.select-wrapper');
+    if (wrapper && wrapper.parentElement) {
+      wrapper.parentElement.insertBefore(selectTalla, wrapper);
+      wrapper.remove();
+    }
+    selectTalla.style.display = 'block';
+  }
+
+  limpiarSelectTalla();
+
   document.querySelectorAll('.btn-reserva').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          productoSeleccionado = btn.getAttribute('data-producto');
-          precioSeleccionado = parseFloat(btn.getAttribute('data-precio'));
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      limpiarSelectTalla();
+      productoSeleccionado = btn.getAttribute('data-producto') || 'Producto';
+      precioSeleccionado = parseFloat(btn.getAttribute('data-precio')) || 0;
 
-          if (spanNombre) spanNombre.textContent = productoSeleccionado;
-          if (spanPrecioBase) spanPrecioBase.textContent = precioSeleccionado;
-          if (selectTalla) selectTalla.value = "";
+      if (spanNombre) spanNombre.textContent = productoSeleccionado;
+      if (spanPrecioBase) spanPrecioBase.textContent = precioSeleccionado;
+      if (selectTalla) selectTalla.value = '';
 
-          if (reservaModal) reservaModal.classList.add('active');
-      });
+      const radioSin = reservaModal?.querySelector('input[name="warranty"][value="0"]');
+      if (radioSin) radioSin.checked = true;
+
+      if (reservaModal) reservaModal.classList.add('active');
+    });
   });
 
   if (btnCerrarModal && reservaModal) {
-      btnCerrarModal.addEventListener('click', () => {
-          reservaModal.classList.remove('active');
-      });
+    btnCerrarModal.addEventListener('click', () => {
+      reservaModal.classList.remove('active');
+    });
   }
 
-  function procesarSeleccion(conGarantia) {
-      const talla = selectTalla ? selectTalla.value : '';
-      if (!talla) {
-          mostrarNotificacion('Por favor, elige una talla antes de continuar', '#ff4757');
-          if (selectTalla) selectTalla.focus();
-          return;
+  function guardarYRedirigir(conGarantia) {
+    const talla = selectTalla ? selectTalla.value : '';
+    if (!talla) {
+      if (typeof mostrarNotificacion === 'function') {
+        mostrarNotificacion('Por favor, elige una talla antes de continuar', '#ff4757');
+      } else {
+        alert('Por favor, elige una talla antes de continuar');
       }
+      if (selectTalla) selectTalla.focus();
+      return;
+    }
 
-      const costoGarantia = conGarantia ? 45 : 0;
-      const precioFinal = precioSeleccionado + costoGarantia;
-      const garantiaTexto = conGarantia ? '1 Año de Reparación' : 'Sin Garantía';
+    const costoGarantia = conGarantia ? 45 : 0;
+    const precioFinal = precioSeleccionado + costoGarantia;
+    const garantiaTexto = conGarantia ? '1 Año de Reparación' : 'Sin Garantía';
 
+    if (typeof agregarAlCarrito === 'function') {
       agregarAlCarrito(productoSeleccionado, precioFinal, talla, garantiaTexto);
+    } else {
+      const carrito = JSON.parse(localStorage.getItem('carritoStore')) || [];
+      carrito.push({
+        producto: productoSeleccionado,
+        precio: precioFinal,
+        talla: talla,
+        garantia: garantiaTexto,
+        fecha: new Date().toLocaleDateString()
+      });
+      localStorage.setItem('carritoStore', JSON.stringify(carrito));
+      const cartCount = document.querySelector('.cart-count');
+      if (cartCount) cartCount.textContent = carrito.length;
+    }
 
-      if (reservaModal) reservaModal.classList.remove('active');
+    if (reservaModal) reservaModal.classList.remove('active');
 
-      // Redirección automática al carrito para ver el producto seleccionado
-      setTimeout(() => {
-          window.location.href = 'carrito.html';
-      }, 1200);
+    setTimeout(() => {
+      window.location.href = 'carrito.html';
+    }, 900);
   }
 
+  // Usa capture: true para asegurar que el clic en "Continuar sin protección" siempre se ejecute
   if (btnSinProt) {
-      btnSinProt.addEventListener('click', (e) => {
-          e.preventDefault();
-          procesarSeleccion(false);
-      });
+    btnSinProt.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const radioSin = reservaModal?.querySelector('input[name="warranty"][value="0"]');
+      if (radioSin) radioSin.checked = true;
+      guardarYRedirigir(false);
+    }, true);
   }
 
   if (btnConProt) {
-      btnConProt.addEventListener('click', (e) => {
-          e.preventDefault();
-          procesarSeleccion(true);
-      });
+    btnConProt.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const radioCon = reservaModal?.querySelector('input[name="warranty"][value="45"]');
+      if (radioCon) radioCon.checked = true;
+      guardarYRedirigir(true);
+    }, true);
   }
+})();
 
   // ==========================================
   // 3. ASISTENTE VIRTUAL BASADO EN REGLAS (ÁRBOL DE DECISIONES)
@@ -134,7 +187,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const chatMessages = document.getElementById('chat-messages');
   const chatOptions = document.getElementById('chat-options');
 
-  // Definición del árbol de decisiones del asistente
   const arbolDecision = {
       inicio: {
           texto: "¡Hola! Bienvenido a STREETHYPE. ¿En qué podemos ayudarte hoy?",
@@ -175,13 +227,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const paso = arbolDecision[clavePaso];
       if (!paso) return;
 
-      // Burbuja de mensaje del bot
       const msgDiv = document.createElement('div');
       msgDiv.className = 'chat-bubble bot';
       msgDiv.innerText = paso.texto;
       chatMessages.appendChild(msgDiv);
 
-      // Botones de opciones del árbol de decisiones
       paso.opciones.forEach(op => {
           const btn = document.createElement('button');
           btn.className = 'chat-option-btn';
@@ -201,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btnChat.addEventListener('click', (e) => {
           e.preventDefault(); 
           chatModal.classList.add('active');
-          mostrarPasoChat('inicio'); // Iniciar asistente en el nodo raíz
+          mostrarPasoChat('inicio');
       });
   }
 
@@ -209,6 +259,58 @@ document.addEventListener('DOMContentLoaded', () => {
       btnCerrarChat.addEventListener('click', () => {
           chatModal.classList.remove('active');
       });
+  }
+
+  // ==========================================
+  // 4. INTERACTIVIDAD LOOKBOOK (CHIPS MATERIALIZE) Y SIDEBAR
+  // ==========================================
+
+  const lookChips = document.querySelectorAll('[data-look-filter]');
+  const lookItems = document.querySelectorAll('[data-look-item]');
+
+  lookChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+          const filter = chip.getAttribute('data-look-filter');
+          lookChips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+
+          lookItems.forEach(item => {
+              const category = item.getAttribute('data-look-item');
+              if (filter === 'all' || category === filter) {
+                  item.classList.remove('lookbook-dimmed');
+              } else {
+                  item.classList.add('lookbook-dimmed');
+              }
+          });
+      });
+  });
+
+  const sidebarItems = document.querySelectorAll('.sidebar-item');
+  sidebarItems.forEach(link => {
+      link.addEventListener('click', () => {
+          sidebarItems.forEach(item => item.classList.remove('active'));
+          link.classList.add('active');
+      });
+  });
+
+  // ==========================================
+  // 5. ANIMACIONES DE ENTRADA AL HACER SCROLL
+  // ==========================================
+
+  const revealElements = document.querySelectorAll('.reveal-on-scroll');
+  if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+              }
+          });
+      }, { threshold: 0.12 });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+  } else {
+      revealElements.forEach(el => el.classList.add('is-visible'));
   }
 
   // Countdown timer
