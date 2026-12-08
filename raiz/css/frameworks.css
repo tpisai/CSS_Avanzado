@@ -1,0 +1,129 @@
+/* STREETHYPE - Integración de frameworks (Contacto / FAQ) */
+
+/* Materialize reduce el rem; se restituye 16px */
+html {
+  font-size: 16px;
+}
+
+/* Choques comunes con el reboot de los frameworks */
+.container {
+  width: min(76rem, calc(100% - 2rem));
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.site-header a,
+.site-footer a {
+  text-decoration: none;
+}
+.site-nav {
+  height: auto;
+  line-height: normal;
+  background: transparent;
+  box-shadow: none;
+}
+ul.site-nav__list {
+  margin: 0;
+}
+
+/* ===== CONTACTO: BOOTSTRAP ===== */
+.contact-form .form-control,
+.contact-form .form-select {
+  min-height: 3rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #d9d9d6;
+  border-radius: 0;
+  color: #111111;
+  background-color: #ffffff;
+}
+.contact-form .form-select {
+  padding-right: 2.5rem;
+  background-image: var(--bs-form-select-bg-img), var(--bs-form-select-bg-icon, none);
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 16px 12px;
+}
+.contact-form textarea.form-control {
+  min-height: 8rem;
+  resize: vertical;
+}
+.contact-form .form-control:focus,
+.contact-form .form-select:focus {
+  border-color: #111111;
+  box-shadow: 0 0 0 3px rgba(215, 255, 0, 0.35);
+}
+.was-validated .form-control:valid,
+.was-validated .form-select:valid {
+  border-color: #111111;
+}
+.was-validated .form-control:invalid,
+.was-validated .form-select:invalid {
+  border-color: #c0392b;
+}
+.toast {
+  border: 1px solid #111111;
+  border-radius: 0;
+  background: #ffffff;
+}
+.toast-header {
+  background: #d7ff00;
+  color: #111111;
+  border-bottom: 1px solid #111111;
+  border-radius: 0;
+}
+
+/* ===== PREGUNTAS FRECUENTES: MATERIALIZE ===== */
+.collapsible.faq-list {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #d9d9d6;
+  box-shadow: none;
+}
+.faq-list > li {
+  border-bottom: 1px solid #d9d9d6;
+}
+.faq-list .collapsible-header {
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border: 0;
+  background: transparent;
+  color: #111111;
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  font-weight: 900;
+  line-height: 1.4;
+}
+.faq-list .collapsible-header::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.faq-list > li.active .collapsible-header::after {
+  content: "−";
+}
+.faq-list .collapsible-header:focus-visible {
+  outline: 3px solid #d7ff00;
+  outline-offset: 2px;
+}
+.faq-num {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  background: #111111;
+  color: #d7ff00;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+.faq-list .collapsible-body {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.faq-list .collapsible-body p {
+  margin: 0;
+  padding: 0 0 1.5rem 3.35rem;
+  color: #686868;
+}
