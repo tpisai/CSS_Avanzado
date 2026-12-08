@@ -490,40 +490,16 @@
 .newsletter-form {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.6rem;
-}
-
-.newsletter-form input {
-  flex: 1 1 14rem;
-  min-width: 0;
-  min-height: 2.75rem;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid #555;
-  border-radius: @radio-borde;
-  color: @color-blanco;
-  background: #202020;
-  transition: border-color .2s ease, box-shadow .2s ease;
-}
-
-.newsletter-form input::placeholder {
-  color: #aaa;
-}
-
-.newsletter-form input:focus {
-  box-shadow: 0 0 0 3px fade(@color-acento, 45%);
-}
-
-.newsletter-form .button {
-  flex: 0 0 auto;
-  border-color: @color-acento;
-  color: @color-principal;
-  background: @color-acento;
-}
-
-.newsletter-form .button:hover {
-  border-color: #333;
-  color: @color-blanco;
-  background: #333;
+  /* Tokens MD3 en el contexto oscuro del newsletter */
+  --md-sys-color-primary: @color-acento;
+  --md-sys-color-on-primary: @color-principal;
+  --md-sys-color-surface: transparent;
+  --md-sys-color-on-surface: @color-blanco;
+  --md-sys-color-on-surface-variant: #bdbdbd;
+  --md-sys-color-outline: #555555;
+  --md-sys-color-error: #ff8a80;
 }
 
 .form-message {
@@ -752,5 +728,67 @@
 /* IMAGEN PRINCIPAL */
 
 .hero .hero-media img {
+
   animation: heroImagenEntrada 1.6s cubic-bezier(.16, 1, .3, 1) .1s both;
+}
+
+/* ========================================
+   INTEGRACIÓN MATERIAL DESIGN 3 — INICIO
+   Tokens MD3 + componentes Material Web
+   ======================================== */
+
+/* Tokens de sistema: Material Design 3 gobierna la paleta de la página */
+
+:root {
+  --md-sys-color-primary: @color-principal;
+  --md-sys-color-on-primary: @color-blanco;
+  --md-sys-color-primary-container: @color-acento;
+  --md-sys-color-on-primary-container: @color-principal;
+  --md-sys-color-secondary: #2f2f2f;
+  --md-sys-color-on-secondary: @color-blanco;
+  --md-sys-color-secondary-container: @color-acento;
+  --md-sys-color-on-secondary-container: @color-principal;
+  --md-sys-color-surface: @color-fondo;
+  --md-sys-color-on-surface: @color-texto;
+  --md-sys-color-surface-container: @color-superficie;
+  --md-sys-color-on-surface-variant: @color-texto-secundario;
+  --md-sys-color-outline: @color-borde;
+  --md-sys-color-outline-variant: @color-borde;
+  --md-sys-color-error: @color-error;
+  --md-ref-typeface-brand: @fuente-principal;
+  --md-ref-typeface-plain: @fuente-principal;
+  --md-sys-typescale-body-large: 400 1rem @fuente-principal;
+}
+
+/* Iconos: Material Symbols (MD3) */
+
+.material-symbols-outlined {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* Newsletter: outlined text field + filled button sobre fondo oscuro */
+
+.newsletter-field {
+  flex: 1 1 14rem;
+  min-width: 0;
+  --md-outlined-text-field-container-shape: 0px;
+}
+
+.newsletter-button {
+  flex: 0 0 auto;
+  --md-filled-button-container-shape: 0px;
+  --md-filled-button-container-color: @color-acento;
+  --md-filled-button-label-text-color: @color-principal;
+  --md-filled-button-label-text-font: @fuente-principal;
+}
+
+/* Iconos dentro de los controles existentes */
+
+.cart-button .material-symbols-outlined {
+  font-size: 1.5rem;
+}
+
+.add-button .material-symbols-outlined {
+  font-size: 1.35rem;
 }

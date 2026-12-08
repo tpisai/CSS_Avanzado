@@ -6,6 +6,12 @@
   <meta name="description" content="STREETHYPE - tienda urbana de zapatillas, ropa y accesorios streetwear.">
   <title>STREETHYPE | Streetwear</title>
 
+  <!-- Material Design 3 (Material Web) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/inicio.css">
 </head>
@@ -55,7 +61,7 @@
           class="cart-button"
           aria-label="Ver carrito de compras"
         >
-          🛒
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
           <span class="cart-count" id="cart-count">0</span>
         </a>
       </div>
@@ -188,9 +194,18 @@
         </div>
 
         <form class="newsletter-form" id="newsletter-form">
-          <label class="visually-hidden" for="email">Correo electrónico</label>
-          <input id="email" name="email" type="email" placeholder="Tu correo electrónico"required>
-          <button class="button" type="submit">UNIRME</button>
+          <md-outlined-text-field
+            class="newsletter-field"
+            id="email"
+            name="email"
+            type="email"
+            label="Tu correo electrónico"
+            no-asterisk
+            required
+          ></md-outlined-text-field>
+          <md-filled-button class="newsletter-button" type="submit">
+            UNIRME
+          </md-filled-button>
         </form>
 
         <p class="form-message" id="form-message" aria-live="polite"></p>
@@ -239,6 +254,13 @@
   </footer>
 
   <div class="cart-message" id="cart-message" aria-live="polite"></div>
+
+  <!-- Componentes Material Web (Material Design 3) -->
+  <script type="module">
+    // Un único bundle: importar cada componente por separado duplica los
+    // módulos internos (md-focus-ring, md-elevation) y rompe el registro.
+    import "https://esm.run/@material/web@2.5.0/all.js";
+  </script>
 
   <script src="js/productos.js"></script>
   <script src="js/inicio.js"></script>
